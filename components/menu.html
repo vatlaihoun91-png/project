@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Menu — Ember & Oak</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../src/output.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        fontFamily: { display: ['Playfair Display','serif'], body: ['Jost','sans-serif'] },
+        colors: {
+          ember: { 50:'#fff8f0',100:'#ffecd6',300:'#f5a455',500:'#e07520',700:'#a04f0c',900:'#5c2a04' },
+          oak:   { 50:'#f5f3ef',100:'#e8e3d8',300:'#c2b89a',500:'#8a7660',700:'#5a4e3a',900:'#2c2418' }
+        }
+      }}
+    }
+  </script>
+  <style>
+    body { font-family: 'Jost', sans-serif; }
+    h1,h2,h3,.font-display { font-family: 'Playfair Display', serif; }
+    .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .menu-hero {
+      background-image: linear-gradient(135deg, rgba(30,18,6,0.92) 0%, rgba(80,45,10,0.7) 100%),
+        url('https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=1400&q=80');
+      background-size: cover; background-position: center;
+    }
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,0.12); }
+    .filter-btn { transition: all 0.2s; }
+    .filter-btn.active { background: #e07520; color: white; border-color: #e07520; }
+    .divider { width: 60px; height: 2px; background: linear-gradient(90deg,#e07520,#f5a455); margin: 1rem auto; }
+  </style>
+</head>
+<body class="bg-oak-50 dark:bg-oak-900 text-oak-900 dark:text-oak-100 transition-colors duration-300">
+
+  <!-- NAV -->
+  <nav class="fixed top-0 left-0 right-0 z-50 nav-blur bg-blue-700 dark:bg-oak-900/80 border-b border-oak-100 dark:border-oak-700">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-display text-xl font-bold text-ember-800 dark:text-ember-300">Ember <span class="text-oak-500">&</span> Oak</a>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="index.html" class="hover:text-ember-500 transition-colors">Home</a>
+        <a href="menu.html" class="text-ember-500 border-b border-ember-400 pb-0.5">Menu</a>
+        <a href="about.html" class="hover:text-ember-500 transition-colors">About</a>
+        <a href="contact.html" class="hover:text-ember-500 transition-colors">Contact</a>
+        <a href="auth.html" class="hover:text-ember-500 transition-colors"><button><link rel="stylesheet" href="./login.html">Login</button></a>
+        <button><link rel="stylesheet" href="./login.html">Login</button>
+      </div>
+      <button id="themeToggle" class="w-9 h-9 rounded-full bg-oak-100 dark:bg-oak-700 flex items-center justify-center hover:bg-oak-200 dark:hover:bg-oak-600 transition-colors">
+        <span id="themeIcon">🌙</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="menu-hero pt-16 py-20 text-white text-center px-6">
+    <p class="text-ember-300 text-xs tracking-widest uppercase mb-3">Our Kitchen's Finest</p>
+    <h1 class="font-display text-5xl md:text-6xl font-bold mb-4">The Menu</h1>
+    <div class="divider"></div>
+    <p class="text-white/70 max-w-sm mx-auto text-sm">Seasonal. Local. Unforgettable.</p>
+  </section>
+
+  <!-- FILTER TABS -->
+  <div class="sticky top-16 z-40 bg-oak-50/95 dark:bg-oak-900/95 border-b border-oak-100 dark:border-oak-700 px-6 py-3 backdrop-blur">
+    <div class="max-w-6xl mx-auto flex gap-2 overflow-x-auto no-scrollbar">
+      <button class="filter-btn active px-5 py-2 rounded-full border border-oak-200 dark:border-oak-800 text-sm font-medium whitespace-nowrap" data-cat="all">All</button>
+      <button class="filter-btn px-5 py-2 rounded-full border border-oak-200 dark:border-oak-800 text-sm font-medium whitespace-nowrap" data-cat="starter">Starters</button>
+      <button class="filter-btn px-5 py-2 rounded-full border border-oak-200 dark:border-oak-800 text-sm font-medium whitespace-nowrap" data-cat="main">Main Course</button>
+      <button class="filter-btn px-5 py-2 rounded-full border border-oak-200 dark:border-oak-800 text-sm font-medium whitespace-nowrap" data-cat="dessert">Desserts</button>
+      <button class="filter-btn px-5 py-2 rounded-full border border-oak-200 dark:border-oak-800 text-sm font-medium whitespace-nowrap" data-cat="drinks">Drinks</button>
+    </div>
+  </div>
+
+  <!-- MENU GRID -->
+  <section class="max-w-6xl mx-auto px-6 py-14">
+    <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.deliveryhero.io/image/fd-kh/LH/psq2-listing.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំបញ្ចុក</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2"></p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$2</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://kohsantepheap.tv/wp-content/uploads/2016/06/IMG_1192.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បាយស្រូប</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2"></p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$2</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://stc-vendors.oss-ap-southeast-1.aliyuncs.com/uploads/20250512/51e048a4865d24a6d72ab6a6f3a1dfa9.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បាញ់ឆែវ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2"></p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$2.50</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+       <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://3.bp.blogspot.com/-BpGQYBz3ov4/XV4L-iNDBlI/AAAAAAAAQ-s/nZLFimnk7K8WXlXFdbKauUMOdS1GnWLrQCLcBGAs/s1600/we9.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">អាម៉ុកត្រី ជាមួយបាយស</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2"></p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$6</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://kohsantepheap.tv/wp-content/uploads/2020/04/zourbong_q25-06-2019310092775.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">សម្លកកូរ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2"></p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$3</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://i.ytimg.com/vi/pAUWVJlArhY/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">សម្លរប្រហើរ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2"></p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$2.20</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjB_A480d5ApvFCaZcGYPunLHjXElkzc-FwUOOkhep1a5OnV767um8Iny1NVgRX-ZY3mtjvR2f6I6gPR-KSY_Nf8KpJxUxUv5sI2iFmha2jy-DZgeQ4tMccLc2NfBSRheUtMjP4Y41CRHI/s1600/11813263_491587281006257_2889022087101934410_n.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ប្រហុកខ្ទិះ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$6</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/0D0CyTODi9Q/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDGqX05J56pOthxd5Nm62BPA2ZoFQ"w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ឡុកឡាក់</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://instalacarte.com/media/cache/mobile_image/product/4086/68853/609389a2695149384f16d7b3d3f70c23.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">មាន់ដុត</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/BMzuKCamQwc/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">សម្លរ​ ម្ជូរប្រលិត</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://kohsantepheap.tv/wp-content/uploads/2020/06/maxresdefault-e1548841294518-1000x662-1000x662-1.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">សម្លរ ចាប់ឆាយ </h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://i.ytimg.com/vi/d7kGdejt-00/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ឆាមីសួរ </h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://oss6.tnaot.com/tnaot/image/2022/10/01/55fba6f9b212431eb95fb37ae3feecc6.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ខរ សាច់ជ្រូក</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://jongphov.com/wp-content/uploads/2022/03/photo_2022-05-20_21-34-00.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ឆាក្តៅ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.deliveryhero.io/image/fd-kh/Products/4026690.jpg?width=%s" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ចង្រិតបំពង</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i0.wp.com/betterlifekh.wordpress.com/wp-content/uploads/2017/06/maxresdefault2.jpg?fit=1200%2C844&ssl=1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ឆាគ្រឿង</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/vOPg5Gj7Rfg/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ភ្លៅមាន់បំពង</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://jongphov.com/wp-content/uploads/2021/08/%E1%9E%9F%E1%9F%92%E1%9E%84%E1%9F%84%E1%9E%9A%E1%9E%87%E1%9F%92%E1%9E%9A%E1%9E%80%E1%9F%8B%E1%9E%9F%E1%9E%B6%E1%9E%85%E1%9F%8B%E1%9E%98%E1%9E%B6%E1%9E%93%E1%9F%8B.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ស្ងោជ្រក់</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://refile.tnaot.com/image/2019/05/30/c98b4896ad434f7a8747d29a2e7ea57f.jpg?x-oss-process=image/watermark,image_RS5wbmc_eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsUF8yMA" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ឆាបន្លែ គ្រប់មុខ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/-OwOeUIIG64/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ឆាជូអែម</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.deliveryhero.io/image/fd-kh/LH/qs9e-listing.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">គុយទាវ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$5</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/A9mMgDzEhqs/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLB6bzKva0P_oiYYNVhgS0O4OquNBQ" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បុកល្ហុង</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$4.50</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.deliveryhero.io/image/fd-kh/products/476572.jpg?width=%s" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បបរមាន់</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$10</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.deliveryhero.io/image/fd-kh/LH/xikl-listing.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ពងទាកូន</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/P8fvH4A6EOI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLC8cJd0tnwQo5xdgpwoCvou5mu8ZQ" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ឆាខ្ញី</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/uMqpcPjQ-Aw/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCyAH0zctWV9X2cc1yZgXGXK51Tmw" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ម្ជូគ្រឿង សាច់គោ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://i.ytimg.com/vi/F56aqRxO2hI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCqZu7nd0mTHdaQyZ-8pLzhZMcmUA" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">សម្លរម្ជូត្រកួន</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.deliveryhero.io/image/fd-kh/products/768793.jpg?width=%s" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">មីហិល កម្រិត7</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.deliveryhero.io/image/fd-kh/Products/3783732.jpg?width=%s" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បាយឆារ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://i.ytimg.com/vi/m34IwwyHplI/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDfRigs0Wm08_QHMIxiZ0mihaEmaw" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ស្ងោម្រះ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6REBSDBK8UrPI4mIfgIMhpDfiVxyB0gKllA&s" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បង្អែម សណ្តែកខៀវ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://1.bp.blogspot.com/-eJYXkPnr_zU/XvnLpjRe-BI/AAAAAAAAag0/cOscJudY9LkqcNjTeZyxCGdUb_jwjcTmwCLcBGAsYHQ/s1600/mp8524163512%2B%25285%2529.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បង្អែម ល្ពៅ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://i.ytimg.com/vi/1_BKPjcX4yg/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បង្អែម គ្រាប់ត្នោត</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/hN-ruU61Fkk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD2mkNg_zi8BIbcWfXTNQNKsHk5YQ" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បង្អែម គ្រាប់ឈូក</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/z3WH4W68QH4/sddefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ​ អាកោត្នោត</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://i.ytimg.com/vi/8UpFZvXM9Z8/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ ចាក់ចាន់</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://kohsantepheap.tv/wp-content/uploads/2020/04/92457661_240820653990830_7240505285490507776_n.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បង្អែម ពោត</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/7WxLmWN1SYY/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ ក្រូច</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://kohsantepheap.tv/wp-content/uploads/2020/03/%E1%9E%93%E1%9F%86%E1%9E%96%E1%9E%BB%E1%9E%98%E1%9F%92%E1%9E%96.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ ពុម្ភ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+        <img src="https://i.ytimg.com/vi/8M7f7vSs-_Y/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDcdhDnegA4uj0GRoSmS9nX_MocLw" alt="">        
+      </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ អន្សម</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/EAfmqUkGiOc/sddefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ កង</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://refile.tnaot.com/image/2019/05/24/42b605cbe929440cb6796e06275a2858.jpg?x-oss-process=image/watermark,image_RS5wbmc_eC1vc3MtcHJvY2Vzcz1pbWFnZS9yZXNpemUsUF8yMA" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បាយ ទ្រាប</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://kohsantepheap.tv/wp-content/uploads/2020/03/%E1%9E%93%E1%9F%86%E1%9E%82%E1%9E%98.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ គម</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/RHVjoL5xjYQ/sddefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ បំពង់</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://speak-news.com.kh/media/2025/10/22/image_1761100538.png" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ ក្រឡាន</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/aBt4ltpGamM/sddefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ ផ្លែអាយ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/P5XJru1sn_M/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAXl4qHCM9OCmIhfzzlV8Te_viMhA" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ គ្រក់</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.deliveryhero.io/image/fd-kh/LH/rgnw-listing.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បង្អែម ចេកខ្ទិះ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/5VAiQp2m2U4/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">បង្អែម ផ្លែឈើគ្រប់មុខ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/sHqIsZQ-Fk8/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLA8nxmtLEOrEEDZxsJ3Wi5nXqCzQA" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ ពោត</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://i.pinimg.com/736x/c2/56/2f/c2562ffccb60cdc0a70e2616abb84523.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">នំ ចេកចៀន</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.deliveryhero.io/image/fd-kh/Products/3638868.jpg?width=%s" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ដំឡូង បំពង</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://s3.ams.com.kh/economy/2023/10/Sop5.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ចេកឆាប</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://images.deliveryhero.io/image/fd-kh/LH/mcdi-hero.jpg?width=512&height=384&quality=45" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ចេក អាំង</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+ <!-- Starters -->
+      <a href="detail.html?id=1" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://www.nagaworld.com/wp-content/uploads/2015/05/Lemon-BLACK-ICE-TEA5-044.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">តែ ក្រូចឆ្មា</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Citrus vinaigrette, candied walnuts, seasonal greens.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$14</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=4" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="starter">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.deliveryhero.io/image/fd-kh/products/289181.jpg?width=%s" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Starter</span>
+          <h3 class="font-display text-lg mt-1 mb-1">កាហ្វេ ដូងក្រអូប</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Crispy risotto balls, black truffle, parmesan aioli.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$19</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mains -->
+      <a href="detail.html?id=2" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700 ring-2 ring-ember-300" data-cat="main">
+        <div class="h-48 overflow-hidden relative">
+          <img src="https://yoline.co.id/media/products/ProductPeach_lpeach_240ml.png" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+          <span class="absolute top-3 right-3 bg-ember-500 text-white text-xs px-3 py-1 rounded-full">⭐ Best Seller</span>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">Olate</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">12oz prime cut, herb butter, roasted potatoes.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$52</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+
+
+
+      <a href="detail.html?id=5" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="main">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.deliveryhero.io/image/fd-kh/products/277921.jpg?width=%s" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">កាហ្វេ ទឹកដោះគោ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Lemon beurre blanc, asparagus, saffron risotto.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$38</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="detail.html?id=6" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="main">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/db1pbAP5qmg/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Main Course</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ទឹកសណ្តែក ខៀវ</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Slow-cooked duck leg, cherry reduction, dauphinoise.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$44</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desserts -->
+      <a href="detail.html?id=3" class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="dessert">
+        <div class="h-48 overflow-hidden">
+          <img src="https://i.ytimg.com/vi/IpFUqn166WA/maxresdefault.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Dessert</span>
+          <h3 class="font-display text-lg mt-1 mb-1">ទឹកល្ពៅ ស្រស់</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Molten center, vanilla ice cream, berry coulis.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$18</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Drinks -->
+      <div class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="drinks">
+        <div class="h-48 overflow-hidden">
+          <img src="https://domnor.com/admin/images/product/2024-01-23-12-51-59_226_1.jpg?v=1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Drinks</span>
+          <h3 class="font-display text-lg mt-1 mb-1">Passion cream</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Curated 4-course wine pairing by our sommelier.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$65</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="drinks">
+        <div class="h-48 overflow-hidden">
+          <img src="https://staresso.com/cdn/shop/articles/What_is_a_latte.jpg?v=1716606481" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Drinks</span>
+          <h3 class="font-display text-lg mt-1 mb-1">Coffee <br> រសជាតិដើម</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Negroni, Old Fashioned, Aperol Spritz and more.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$16</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="drinks">
+        <div class="h-48 overflow-hidden">
+          <img src="https://www.aicr.org/wp-content/uploads/2020/06/peppermint-tea-on-teacup-1417945.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Drinks</span>
+          <h3 class="font-display text-lg mt-1 mb-1">Tea</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Negroni, Old Fashioned, Aperol Spritz and more.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$16</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="drinks">
+        <div class="h-48 overflow-hidden">
+          <img src="https://kohsantepheap.tv/wp-content/uploads/2020/06/53782616_571556296663534_4903152725451079680_o.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Drinks</span>
+          <h3 class="font-display text-lg mt-1 mb-1">Coconut</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Negroni, Old Fashioned, Aperol Spritz and more.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$16</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="drinks">
+        <div class="h-48 overflow-hidden">
+          <img src="https://www.foodbuzz.site/wp-content/uploads/2018/07/Sugarcane-juice-1-1.jpg" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Drinks</span>
+          <h3 class="font-display text-lg mt-1 mb-1">Sugracane Juice</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Negroni, Old Fashioned, Aperol Spritz and more.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$16</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-hover bg-white dark:bg-oak-800 rounded-2xl overflow-hidden shadow-sm border border-oak-100 dark:border-oak-700" data-cat="drinks">
+        <div class="h-48 overflow-hidden">
+          <img src="https://aprikamatcha.com/cdn/shop/articles/20250815021705-featured_image_f04f5f65-4e63-4fea-bddc-fa7a9a7e0905.webp?v=1755224242&width=1600" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-5">
+          <span class="text-xs uppercase tracking-wider text-ember-500 font-medium">Drinks</span>
+          <h3 class="font-display text-lg mt-1 mb-1">Matcha Late</h3>
+          <p class="text-oak-400 dark:text-oak-300 text-sm mb-4 line-clamp-2">Negroni, Old Fashioned, Aperol Spritz and more.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-ember-500 font-display text-lg font-bold">$16</span>
+            <span class="text-xs text-oak-300 dark:text-oak-400">Details →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-red-800 text-oak-300 py-8 px-6 text-center text-sm">
+    <p class="font-display text-white text-lg mb-1">Ember <span class="text-ember-400">&</span> Oak</p>
+    <p>&copy; 2026 All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Theme
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const html = document.documentElement;
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      html.classList.add('dark'); icon.textContent = '☀️';
+    }
+    toggle.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      icon.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    // Filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('#menuGrid > *').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
